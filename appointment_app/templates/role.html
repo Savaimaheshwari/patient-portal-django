@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Welcome to Patient Portal</h1>
+<p>Select your role to continue:</p>
+
+<div class="card">
+    <h2>Patient</h2>
+    <form>
+        <label>Choose Patient:</label>
+        <select onchange="if(this.value) window.location.href='/patient/' + this.value + '/';">
+            <option value="">-- Select --</option>
+            {% for patient in patients %}
+            <option value="{{ patient.id }}">{{ patient.name }}</option>
+            {% endfor %}
+        </select>
+    </form>
+</div>
+
+<div class="card">
+    <h2>Provider</h2>
+    <form>
+        <label>Choose Provider:</label>
+        <select onchange="if(this.value) window.location.href='/provider/' + this.value + '/';">
+            <option value="">-- Select --</option>
+            {% for provider in providers %}
+            <option value="{{ provider.id }}">{{ provider.name }} — {{ provider.specialty }}</option>
+            {% endfor %}
+        </select>
+    </form>
+</div>
+{% endblock %}

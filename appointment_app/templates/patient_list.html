@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>My Appointments — {{ patient.name }}</h1>
+
+<a href="{% url 'patient_request' patient.id %}" class="btn btn-primary">Request New Appointment</a>
+
+<table>
+    <tr>
+        <th>Date</th>
+        <th>Time</th>
+        <th>Provider</th>
+        <th>Type</th>
+        <th>Status</th>
+        <th>Reason</th>
+        <th>Action</th>
+    </tr>
+    {% for appointment in appointments %}
+    <tr>
+        <td>{{ appointment.date }}</td>
+        <td>{{ appointment.time }}</td>
+        <td>{{ appointment.provider.name }}</td>
+        <td>{{ appointment.appointment_type }}</td>
+        <td class="status-{{ appointment.status }}">{{ appointment.status|title }}</td>
+        <td>{{ appointment.reason|default:"—" }}</td>
+        <td>
+            {% if appointment.status == 'confirmed' %}
+            <form method="post" action="{% url 'patient_cancel' patient.id appointment.id %}" style="display:inline;">
+                {% csrf_token %}
+                <input type="hidden" name="version" value="{{ appointment.version }}">
+                <button type="submit" class="btn btn-danger">Cancel</button>
+            </form>
+            {% else %}
+            —
+            {% endif %}
+        </td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="7" style="text-align:center;">No appointments yet.</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

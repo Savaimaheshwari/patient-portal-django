@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Appointments — {{ provider.name }}</h1>
+<table>
+    <tr>
+        <th>Date</th><th>Time</th><th>Patient</th><th>Type</th><th>Status</th><th>Reason</th><th>Actions</th>
+    </tr>
+    {% for appointment in appointments %}
+    <tr>
+        <td>{{ appointment.date }}</td>
+        <td>{{ appointment.time }}</td>
+        <td>{{ appointment.patient.name }}</td>
+        <td>{{ appointment.appointment_type }}</td>
+        <td class="status-{{ appointment.status }}">{{ appointment.status|title }}</td>
+        <td>{{ appointment.reason|default:"—" }}</td>
+        <td>
+            {% if appointment.status == 'pending' %}
+            <form method="post" action="{% url 'provider_confirm' provider.id appointment.id %}" style="display:inline;">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-success">Confirm</button>
+            </form>
+            <a href="{% url 'provider_reschedule' provider.id appointment.id %}" class="btn btn-warning">Reschedule</a>
+            {% elif appointment.status == 'confirmed' %}
+            <a href="{% url 'provider_reschedule' provider.id appointment.id %}" class="btn btn-warning">Reschedule</a>
+            {% else %}
+            —
+            {% endif %}
+        </td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="7" style="text-align:center;">No appointments yet.</td></tr>
+    {% endfor %}
+</table>
+{% endblock %}
