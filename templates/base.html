@@ -20,6 +20,8 @@
         label { display: block; margin-top: 10px; font-weight: bold; }
         input, select, textarea { width: 100%; padding: 8px; margin-top: 4px; box-sizing: border-box; }
         .error { background: #ffebee; color: #c62828; padding: 15px; border-radius: 4px; margin: 20px 0; }
+        .success { background: #e8f5e9; color: #2e7d32; padding: 15px; border-radius: 4px; margin: 20px 0; }
+        .info { background: #e3f2fd; color: #1565c0; padding: 15px; border-radius: 4px; margin: 20px 0; }
         .card { border: 1px solid #ddd; padding: 20px; margin: 10px 0; border-radius: 8px; }
     </style>
 </head>
@@ -27,6 +29,11 @@
     <div style="margin-bottom: 20px;">
         <a href="{% url 'role_select' %}" class="btn btn-primary">Switch Role</a>
     </div>
+    {% if messages %}
+        {% for message in messages %}
+        <div class="{{ message.tags }}">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
     {% block content %}{% endblock %}
 </body>
 </html>

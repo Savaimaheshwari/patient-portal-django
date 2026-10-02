@@ -24,7 +24,14 @@
         <td class="status-{{ appointment.status }}">{{ appointment.status|title }}</td>
         <td>{{ appointment.reason|default:"—" }}</td>
         <td>
-            {% if appointment.status == 'confirmed' %}
+            {% if appointment.status == 'pending' %}
+            <form method="post" action="{% url 'patient_confirm' patient.id appointment.id %}" style="display:inline;">
+                {% csrf_token %}
+                <input type="hidden" name="version" value="{{ appointment.version }}">
+                <button type="submit" class="btn btn-success">Confirm</button>
+            </form>
+            {% endif %}
+            {% if appointment.status == 'confirmed' or appointment.status == 'pending' %}
             <form method="post" action="{% url 'patient_cancel' patient.id appointment.id %}" style="display:inline;">
                 {% csrf_token %}
                 <input type="hidden" name="version" value="{{ appointment.version }}">

@@ -5,6 +5,7 @@
 <p>Current: <strong>{{ appointment.date }} at {{ appointment.time }}</strong></p>
 <form method="post">
     {% csrf_token %}
+    <input type="hidden" name="version" value="{{ appointment.version }}">
     {{ form.as_p }}
     <button type="submit" class="btn btn-primary">Save Changes</button>
     <a href="{% url 'provider_list' provider.id %}" class="btn btn-warning">Back</a>

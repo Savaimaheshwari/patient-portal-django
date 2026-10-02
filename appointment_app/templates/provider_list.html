@@ -18,6 +18,7 @@
             {% if appointment.status == 'pending' %}
             <form method="post" action="{% url 'provider_confirm' provider.id appointment.id %}" style="display:inline;">
                 {% csrf_token %}
+                <input type="hidden" name="version" value="{{ appointment.version }}">
                 <button type="submit" class="btn btn-success">Confirm</button>
             </form>
             <a href="{% url 'provider_reschedule' provider.id appointment.id %}" class="btn btn-warning">Reschedule</a>

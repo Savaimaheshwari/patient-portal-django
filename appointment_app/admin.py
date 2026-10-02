@@ -16,7 +16,7 @@ class ProviderAdmin(admin.ModelAdmin):
 class AppointmentAdmin(admin.ModelAdmin):
     list_display = [
         "id", "patient", "provider", "appointment_type",
-        "date", "time", "reason", "duration_minutes",
+        "date", "time", "duration_minutes",
         "status", "version", "created_at", "updated_at",
     ]
 
