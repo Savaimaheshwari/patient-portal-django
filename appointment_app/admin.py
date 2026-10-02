@@ -24,9 +24,17 @@ class AppointmentAdmin(admin.ModelAdmin):
 @admin.register(AppointmentHistory)
 class AppointmentHistoryAdmin(admin.ModelAdmin):
     list_display = [
-        "id", "appointment", "old_date", "old_time", "old_status",
-        "new_date", "new_time", "new_status", "changed_by", "changed_at",
+        "id", "appointment", "old_date", "old_time_display", "old_status",
+        "new_date", "new_time_display", "new_status", "changed_by", "changed_at",
     ]
+
+    @admin.display(description="Old time")
+    def old_time_display(self, obj):
+        return obj.old_time.strftime("%I:%M %p")
+
+    @admin.display(description="New time")
+    def new_time_display(self, obj):
+        return obj.new_time.strftime("%I:%M %p")
 
 
 @admin.register(Notification)

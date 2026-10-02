@@ -20,20 +20,33 @@
         label { display: block; margin-top: 10px; font-weight: bold; }
         input, select, textarea { width: 100%; padding: 8px; margin-top: 4px; box-sizing: border-box; }
         .error { background: #ffebee; color: #c62828; padding: 15px; border-radius: 4px; margin: 20px 0; }
-        .success { background: #e8f5e9; color: #2e7d32; padding: 15px; border-radius: 4px; margin: 20px 0; }
-        .info { background: #e3f2fd; color: #1565c0; padding: 15px; border-radius: 4px; margin: 20px 0; }
         .card { border: 1px solid #ddd; padding: 20px; margin: 10px 0; border-radius: 8px; }
+        .alert { padding: 12px 15px; border-radius: 4px; margin: 10px 0; }
+        .alert-error { background: #ffebee; color: #c62828; border: 1px solid #ef9a9a; }
+        .alert-success { background: #e8f5e9; color: #2e7d32; border: 1px solid #a5d6a7; }
+        .alert-warning { background: #fff3e0; color: #ef6c00; border: 1px solid #ffcc80; }
+        .alert-info { background: #e3f2fd; color: #1565c0; border: 1px solid #90caf9; }
     </style>
 </head>
 <body>
     <div style="margin-bottom: 20px;">
         <a href="{% url 'role_select' %}" class="btn btn-primary">Switch Role</a>
     </div>
+
     {% if messages %}
+    <div id="messages-container">
         {% for message in messages %}
-        <div class="{{ message.tags }}">{{ message }}</div>
+        <div class="alert alert-{{ message.tags }}">{{ message }}</div>
         {% endfor %}
+    </div>
+    <script>
+        setTimeout(function() {
+            var el = document.getElementById('messages-container');
+            if (el) el.style.display = 'none';
+        }, 3000);
+    </script>
     {% endif %}
+
     {% block content %}{% endblock %}
 </body>
 </html>
